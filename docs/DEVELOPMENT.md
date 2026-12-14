@@ -8,6 +8,8 @@ On Windows, the Maven Wrapper prefers a Java 25 JDK in `.toolchain/jdk-25*` when
 
 The Electron application, unified orchestration commands and desktop packaging are not implemented. The current root test and build commands cover the frontend only; run backend checks separately.
 
+The proposed desktop project includes an `electron-builder.yml` configuration that copies the root `NOTICE` to the packaged resources directory. When desktop packaging is implemented, run Electron Builder with `desktop` as its project directory and retain this configuration in every packaging path. Review and include all applicable third-party license and attribution notices separately; this project notice does not replace them. No desktop package has yet been built to verify its contents.
+
 The Maven Wrapper uses the official `only-script` distribution: it downloads Maven 3.9.11 when it is not already cached and does not require a `maven-wrapper.jar` in the repository. The first run requires access to the configured Maven distribution URL, and dependency downloads also require repository access.
 
 Stop the development servers, then run `npm run clean` from the repository root to remove backend build output, the frontend production build and TypeScript build cache, and generated Spring Modulith documentation. These artifacts are recreated when needed by the relevant backend or frontend commands. The local database, Java toolchain, dependencies and source files are preserved. The frontend development server does not itself recreate the production `dist` directory; use `npm run build` for that.

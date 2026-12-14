@@ -1,0 +1,4 @@
+# Paths are relative to the desktop project directory.
+extraResources:
+  - from: ../NOTICE
+    to: NOTICE

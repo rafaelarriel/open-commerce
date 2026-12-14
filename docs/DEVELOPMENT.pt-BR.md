@@ -6,6 +6,8 @@ No Windows, o Maven Wrapper usa preferencialmente um JDK Java 25 em `.toolchain/
 
 O aplicativo Electron, os comandos unificados de orquestração e o empacotamento desktop ainda não foram implementados. Os comandos de teste e build na raiz cobrem somente o frontend; execute as verificações do backend separadamente.
 
+O projeto desktop previsto inclui uma configuração `electron-builder.yml` que copia o `NOTICE` da raiz para o diretório de recursos do pacote. Quando o empacotamento desktop for implementado, execute o Electron Builder com `desktop` como diretório do projeto e preserve essa configuração em todas as formas de empacotamento. Verifique e inclua separadamente todos os avisos de licença e atribuição aplicáveis de terceiros; o aviso do projeto não os substitui. Ainda não foi gerado um pacote desktop para verificar seu conteúdo.
+
 O Maven Wrapper usa a distribuição oficial `only-script`: ele baixa o Maven 3.9.11 quando ainda não está no cache e não precisa de um `maven-wrapper.jar` no repositório. A primeira execução exige acesso ao endereço configurado para a distribuição do Maven, e o download das dependências também exige acesso aos repositórios.
 
 Encerre os servidores de desenvolvimento e execute `npm run clean` na raiz do repositório para remover o build do backend, o build de produção e o cache de compilação TypeScript do frontend, além da documentação gerada pelo Spring Modulith. Esses artefatos são recriados quando necessários pelos respectivos comandos do backend ou frontend. O banco local, o Java, as dependências e os arquivos-fonte são preservados. O servidor de desenvolvimento do frontend não recria a pasta de produção `dist`; para isso, use `npm run build`.
