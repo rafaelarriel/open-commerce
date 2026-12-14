@@ -1,0 +1,11 @@
+server:
+  address: 127.0.0.1
+  port: 0
+spring:
+  datasource:
+    url: jdbc:h2:file:${OPENCOMMERCE_DATA_DIR}/opencommerce
+    username: sa
+    password: ""
+opencommerce:
+  desktop:
+    secret: ${OPENCOMMERCE_SESSION_SECRET}

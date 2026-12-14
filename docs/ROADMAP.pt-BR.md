@@ -1,0 +1,11 @@
+# Roteiro
+
+1. **Fundação técnica e integração desktop:** backend e navegador independentes, ciclo de vida desktop protegido, banco local persistente, builds reproduzíveis e testes.
+2. **Módulo Partner:** parceiros podem ter múltiplos papéis; validação e persistência são testadas.
+3. **Núcleo do catálogo:** cadastrar produtos e serviços com identificadores gerados e padrões apropriados.
+4. **Atributos dinâmicos:** valores tipados e opções podem ser persistidos e filtrados.
+5. **Telas de catálogo e parceiros:** usuários podem gerenciar as funcionalidades de domínio implementadas.
+6. **Melhorias na distribuição desktop:** pacotes assinados e testados nas plataformas, com atualizações documentadas.
+7. **Estoque:** movimentações e saldos rastreáveis.
+8. **Pedidos de compra e venda:** ciclos de vida comerciais validados.
+9. **Funcionalidades financeiras e fiscais:** operações financeiras auditáveis e integrações fiscais.

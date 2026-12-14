@@ -1,0 +1,11 @@
+# Desenvolvimento
+
+A implementação ainda não está completa. Os pré-requisitos previstos são JDK Java 25 e uma versão LTS atual do Node.js. Docker é opcional para desenvolvimento local com H2 e necessário para testes do PostgreSQL em contêineres. Os scripts do projeto não devem instalar programas globalmente.
+
+No Windows, o Maven Wrapper usa preferencialmente um JDK Java 25 em `.toolchain/jdk-25*` quando disponível; isso afeta somente o processo do wrapper e não altera as configurações do sistema. Caso contrário, configure `JAVA_HOME` para um JDK Java 25. No macOS e no Linux, configure `JAVA_HOME` para um JDK Java 25 da respectiva plataforma. O JDK local é ignorado pelo Git e precisa ser instalado separadamente nas outras máquinas. Na raiz do repositório, execute `npm ci`, `npm test`, `npm run lint` e `npm run build` para o frontend atual. O comando de lint atual executa apenas a verificação do TypeScript. No diretório do backend, execute `mvnw.cmd spring-boot:run` no Windows ou `sh mvnw spring-boot:run` no macOS/Linux. Para os testes do backend, use o mesmo wrapper com o objetivo `test`. O perfil padrão usa um arquivo H2 local. Inicie o frontend web com `npm run dev:frontend` e abra o endereço informado pelo Vite.
+
+O aplicativo Electron, os comandos unificados de orquestração e o empacotamento desktop ainda não foram implementados. Os comandos de teste e build na raiz cobrem somente o frontend; execute as verificações do backend separadamente.
+
+Encerre os servidores de desenvolvimento e execute `npm run clean` na raiz do repositório para remover o build do backend, o build de produção e o cache de compilação TypeScript do frontend, além da documentação gerada pelo Spring Modulith. Esses artefatos são recriados quando necessários pelos respectivos comandos do backend ou frontend. O banco local, o Java, as dependências e os arquivos-fonte são preservados. O servidor de desenvolvimento do frontend não recria a pasta de produção `dist`; para isso, use `npm run build`.
+
+Os builds para Windows, macOS e Linux devem usar o Maven Wrapper e os comandos do workspace npm. O empacotamento desktop deve usar um ambiente Java compatível com o sistema operacional e a arquitetura de destino. Instaladores sem assinatura podem gerar avisos de segurança; a distribuição para macOS também requer assinatura e notarização.

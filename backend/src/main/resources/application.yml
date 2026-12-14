@@ -1,0 +1,24 @@
+spring:
+  profiles:
+    default: local
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  mvc:
+    problemdetails:
+      enabled: true
+management:
+  endpoints:
+    enabled-by-default: false
+  endpoint:
+    health:
+      enabled: true
+  endpoints.web.exposure.exclude: "*"
+server:
+  address: 127.0.0.1
+  error:
+    include-message: never
+    include-stacktrace: never
