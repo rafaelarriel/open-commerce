@@ -1,8 +1,8 @@
 # Modelo de domínio futuro
 
-Este documento é uma proposta; nenhuma entidade de domínio foi implementada.
+Partner e Contact estão implementados. Catalog e suas entidades abaixo permanecem como propostas.
 
-Partner representa uma pessoa física ou jurídica com um conjunto dos papéis BUYER, SUPPLIER e MANUFACTURER. Os campos propostos são id, código, nome, nome fantasia opcional, tipo de pessoa, papéis, documento, email e telefone opcionais, ativo, createdAt e updatedAt. Os tipos de pessoa são INDIVIDUAL e LEGAL_ENTITY.
+Partner representa uma pessoa física ou jurídica com um conjunto dos papéis `Partner.Kind` BUYER, SUPPLIER e MANUFACTURER. Seus campos são id, código, nome, nome fantasia opcional, `Partner.PersonType`, papéis, documento e contactId opcionais, ativo, createdAt e updatedAt. Os tipos de pessoa são INDIVIDUAL e LEGAL_ENTITY. Contact é um módulo independente com id, email e telefone opcionais, createdAt e updatedAt, sem código comercial ou referência a Partner. Cada parceiro possui no máximo um contato exclusivo. Campos de contato vazios são normalizados para null; não há contato vazio. A desativação preserva o contato.
 
 Catalog é um módulo, não uma entidade persistente. Item contém id, código, nome, descrição, SKU, código de barras, fabricante e preço de venda opcionais, tipo, unidade de medida, ativo, createdAt e updatedAt. Os tipos são PRODUCT e SERVICE. Somente o nome exige entrada manual; IDs e códigos são gerados, produto e unidade são padrões e itens são criados ativos. SKU e código de barras são textos, valores vazios são normalizados para null e valores preenchidos são únicos. O fabricante referencia um Partner com o papel MANUFACTURER. Estoque não pertence a Item.
 
@@ -10,6 +10,7 @@ Attribute define campos personalizados reutilizáveis; ItemAttribute armazena um
 
 ```mermaid
 erDiagram
+  PARTNER o|--o| CONTACT : possui
   PARTNER ||--o{ ITEM : fabrica
   ITEM ||--o{ ITEM_ATTRIBUTE : possui
   ATTRIBUTE ||--o{ ITEM_ATTRIBUTE : define

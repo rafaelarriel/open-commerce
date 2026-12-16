@@ -2,6 +2,8 @@
 
 - Leia a documentação e o código relevantes antes de modificar o sistema.
 - Mantenha a lógica de negócio no monólito modular Spring Boot; use pacotes por funcionalidade e verifique os limites dos módulos.
+- Declare enums específicos de uma entidade dentro dela, salvo necessidade arquitetural concreta; persista seus nomes como strings.
+- Contact é um módulo independente. Outros módulos usam sua API pública, nunca seu repositório interno; Partner possui exclusivamente seu contato opcional.
 - React é um cliente de apresentação. O Electron controla o ciclo de vida e a integração com o sistema operacional, sem regras de negócio.
 - Use migrações Flyway, identificadores técnicos BIGINT/Long, sequências, códigos comerciais numéricos independentes e BigDecimal para dinheiro. Não presuma que sequências sejam contínuas.
 - Restrinja serviços desktop ao loopback e autentique-os com um segredo por sessão; proteja IPC e nunca exponha APIs privilegiadas ao renderizador.

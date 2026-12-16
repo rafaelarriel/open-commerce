@@ -1,6 +1,6 @@
 # Arquitetura
 
-O OpenCommerce foi concebido como um monólito modular. O Spring Boot é responsável pela lógica de negócio autoritativa e pela persistência. O React oferece a apresentação compartilhada entre navegador e desktop; o Electron é responsável pelo ciclo de vida, supervisão do processo, integração com o sistema operacional e distribuição. Nenhum módulo de negócio foi implementado até o momento.
+O OpenCommerce é um monólito modular. O Spring Boot é responsável pela lógica de negócio autoritativa e pela persistência; o React fornece a apresentação e a integração desktop com Electron permanece futura. Partner e Contact são módulos independentes; Partner usa o serviço público de Contact e Contact não depende de Partner. Partner possui exclusivamente seu contato opcional, garantido por chave estrangeira única. Enums específicos de uma entidade ficam dentro dela, salvo necessidade concreta de compartilhamento, e são persistidos como strings. Consulte a [API](API.pt-BR.md) e a [decisão](adr/001-partner-contact.pt-BR.md).
 
 As execuções local e desktop usam H2 persistente; implantações em servidor usam PostgreSQL. O Flyway controla a evolução do esquema. O backend desktop deve se limitar ao loopback, usar uma porta efêmera e exigir um segredo por sessão; o segredo deve permanecer no processo principal do Electron. O renderizador deve receber apenas uma operação de saúde restrita por meio de uma ponte preload isolada. O uso de loopback, por si só, não é autenticação.
 
