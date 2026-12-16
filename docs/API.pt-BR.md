@@ -2,6 +2,8 @@
 
 [English](API.md)
 
+Com o backend executando no perfil `local`, acesse a interface interativa em `http://localhost:8080/swagger-ui/index.html` e a especificação OpenAPI em `http://localhost:8080/v3/api-docs`. A documentação fica desativada por padrão nos demais perfis; a interface envia requisições reais e pode alterar dados.
+
 `POST /partners` cria um parceiro e retorna 201 com cabeçalho Location. `GET /partners` lista parceiros, `GET /partners/{id}` consulta um, `PUT /partners/{id}` substitui sua representação editável e `DELETE /partners/{id}` o desativa preservando o contato. Parceiros inexistentes retornam 404.
 
 As requisições exigem `name` não vazio, `personType` (`INDIVIDUAL` ou `LEGAL_ENTITY`) e um conjunto não vazio de `kinds` (`BUYER`, `SUPPLIER`, `MANUFACTURER`). `tradeName`, `document` e `contact` são opcionais. Contact aceita `email` e `phone` opcionais; espaços nas extremidades são removidos e valores vazios tornam-se null. A sintaxe do email é validada; telefone é uma string e não é globalmente único. Sem ambos os valores, não é armazenado contato.
