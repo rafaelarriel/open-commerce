@@ -1,4 +1,7 @@
-package com.opencommerce.partner;
+package com.opencommerce.partner.controllers;
+
+import com.opencommerce.partner.services.PartnerService;
+import com.opencommerce.partner.dto.PartnerRequest;
 
 import java.net.URI;
 import java.util.List;

@@ -2,6 +2,7 @@
 
 - Read the relevant documentation and existing code before changing the system.
 - Keep business logic in the Spring Boot modular monolith; use package-by-feature and verify module boundaries.
+- Organize business modules by feature and their required subpackages by layer. Declare allowed module dependencies in package-info.java; expose only needed root-level module APIs and contracts and keep implementation packages internal.
 - Declare entity-specific enums inside their entity unless a concrete architectural requirement justifies a standalone enum; persist enum names as strings.
 - Contact is an independent module. Other modules use its public API, never its internal repository; Partner owns its optional contact exclusively.
 - React is a presentation client. Electron owns lifecycle and OS integration, not business rules.

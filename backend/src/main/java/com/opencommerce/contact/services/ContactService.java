@@ -1,9 +1,10 @@
-package com.opencommerce.contact;
+package com.opencommerce.contact.services;
 
-import java.time.Instant;
+import com.opencommerce.contact.ContactApi.Input;
+import com.opencommerce.contact.ContactApi.Details;
 import java.util.Optional;
-import com.opencommerce.contact.internal.Contact;
-import com.opencommerce.contact.internal.ContactRepository;
+import com.opencommerce.contact.entities.Contact;
+import com.opencommerce.contact.repositories.ContactRepository;
 import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.Validator;
 import jakarta.validation.constraints.Email;
@@ -22,19 +23,6 @@ public class ContactService {
         this.repository = repository;
         this.validator = validator;
     }
-
-    public record Input(@Email @Size(max = 255) String email, @Size(max = 255) String phone) {
-        public Input {
-            email = normalize(email);
-            phone = normalize(phone);
-        }
-        private static String normalize(String value) {
-            return value == null || value.isBlank() ? null : value.trim();
-        }
-        public boolean empty() { return email == null && phone == null; }
-    }
-
-    public record Details(Long id, String email, String phone, Instant createdAt, Instant updatedAt) {}
 
     public Long save(Long id, Input input) {
         var violations = validator.validate(input);

@@ -2,6 +2,7 @@
 
 - Leia a documentação e o código relevantes antes de modificar o sistema.
 - Mantenha a lógica de negócio no monólito modular Spring Boot; use pacotes por funcionalidade e verifique os limites dos módulos.
+- Organize módulos por funcionalidade e seus subpacotes necessários por camada. Declare dependências permitidas em package-info.java; exponha apenas APIs e contratos necessários na raiz do módulo e mantenha a implementação interna.
 - Declare enums específicos de uma entidade dentro dela, salvo necessidade arquitetural concreta; persista seus nomes como strings.
 - Contact é um módulo independente. Outros módulos usam sua API pública, nunca seu repositório interno; Partner possui exclusivamente seu contato opcional.
 - React é um cliente de apresentação. O Electron controla o ciclo de vida e a integração com o sistema operacional, sem regras de negócio.

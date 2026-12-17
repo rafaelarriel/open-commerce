@@ -7,7 +7,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.opencommerce.contact.ContactService;
+import com.opencommerce.contact.ContactApi;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -26,7 +26,7 @@ class PartnerContactIntegrationTest {
     @Autowired ObjectMapper mapper;
     @Autowired JdbcTemplate jdbc;
     @Autowired TransactionTemplate transactions;
-    @Autowired ContactService contacts;
+    @Autowired ContactApi contacts;
 
     private JsonNode create(String contact) throws Exception {
         String json = "{\"name\":\"ABC Industries\",\"personType\":\"LEGAL_ENTITY\",\"kinds\":[\"SUPPLIER\",\"MANUFACTURER\"]" + contact + "}";
@@ -71,7 +71,7 @@ class PartnerContactIntegrationTest {
     @Test void rollsBackContactAndEnforcesForeignKeyAndExclusiveOwnership() throws Exception {
         int before = jdbc.queryForObject("select count(*) from contacts", Integer.class);
         assertThatThrownBy(() -> transactions.executeWithoutResult(status -> {
-            contacts.save(null, new ContactService.Input("rollback@example.com", null));
+            contacts.save(null, new ContactApi.Input("rollback@example.com", null));
             throw new IllegalStateException("fail");
         })).isInstanceOf(IllegalStateException.class);
         assertThat(jdbc.queryForObject("select count(*) from contacts", Integer.class)).isEqualTo(before);

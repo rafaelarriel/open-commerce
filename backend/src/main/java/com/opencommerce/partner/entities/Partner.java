@@ -1,11 +1,15 @@
-package com.opencommerce.partner;
+package com.opencommerce.partner.entities;
+
+import com.opencommerce.partner.dto.PartnerRequest;
 
 import java.time.Instant;
 import java.util.HashSet;
 import java.util.Set;
 import jakarta.persistence.*;
+import lombok.Getter;
 
 @Entity
+@Getter
 @Table(name = "partners")
 public class Partner {
     public enum Kind { BUYER, SUPPLIER, MANUFACTURER }
@@ -27,24 +31,14 @@ public class Partner {
     @Column(nullable = false) private Instant updatedAt;
 
     protected Partner() {}
-    Partner(Long code) { this.code = code; }
+    public Partner(Long code) { this.code = code; }
     @PrePersist void create() { createdAt = Instant.now(); updatedAt = createdAt; }
     @PreUpdate void touch() { updatedAt = Instant.now(); }
-    void update(PartnerRequest request, Long contactId) {
+    public void update(PartnerRequest request, Long contactId) {
         name = request.name().trim(); tradeName = normalize(request.tradeName()); personType = request.personType();
         kinds.clear(); kinds.addAll(request.kinds()); document = normalize(request.document()); this.contactId = contactId;
     }
     private static String normalize(String value) { return value == null || value.isBlank() ? null : value.trim(); }
-    void deactivate() { active = false; }
-    public Long getId() { return id; }
-    public Long getCode() { return code; }
-    public String getName() { return name; }
-    public String getTradeName() { return tradeName; }
-    public PersonType getPersonType() { return personType; }
+    public void deactivate() { active = false; }
     public Set<Kind> getKinds() { return Set.copyOf(kinds); }
-    public String getDocument() { return document; }
-    public Long getContactId() { return contactId; }
-    public boolean isActive() { return active; }
-    public Instant getCreatedAt() { return createdAt; }
-    public Instant getUpdatedAt() { return updatedAt; }
 }

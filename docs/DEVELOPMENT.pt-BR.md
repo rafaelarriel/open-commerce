@@ -10,6 +10,8 @@ O projeto desktop previsto inclui uma configuração `electron-builder.yml` que 
 
 O Maven Wrapper usa a distribuição oficial `only-script`: ele baixa o Maven 3.9.11 quando ainda não está no cache e não precisa de um `maven-wrapper.jar` no repositório. A primeira execução exige acesso ao endereço configurado para a distribuição do Maven, e o download das dependências também exige acesso aos repositórios.
 
+O backend usa `@Getter` do Lombok com o processador de anotações configurado explicitamente no Maven. Configure o suporte ao Lombok e ao processamento de anotações na IDE caso ela não reconheça os métodos gerados. Getters personalizados, como a cópia defensiva dos papéis de Partner, continuam explícitos.
+
 Encerre os servidores de desenvolvimento e execute `npm run clean` na raiz do repositório para remover o build do backend, o build de produção e o cache de compilação TypeScript do frontend, além da documentação gerada pelo Spring Modulith. Esses artefatos são recriados quando necessários pelos respectivos comandos do backend ou frontend. O banco local, o Java, as dependências e os arquivos-fonte são preservados. O servidor de desenvolvimento do frontend não recria a pasta de produção `dist`; para isso, use `npm run build`.
 
 Os builds para Windows, macOS e Linux devem usar o Maven Wrapper e os comandos do workspace npm. O empacotamento desktop deve usar um ambiente Java compatível com o sistema operacional e a arquitetura de destino. Instaladores sem assinatura podem gerar avisos de segurança; a distribuição para macOS também requer assinatura e notarização.
