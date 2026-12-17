@@ -2,7 +2,7 @@
 
 [Português brasileiro](DOMAIN_MODEL.pt-BR.md)
 
-Partner and Contact are implemented. Catalog and its entities below remain proposals.
+Partner, Contact and Catalog core (Item and UnitOfMeasure) are implemented. Dynamic attributes remain proposals.
 
 Partner represents an individual or legal entity with a set of `Partner.Kind` roles BUYER, SUPPLIER and MANUFACTURER. Its fields are id, code, name, optional trade name, `Partner.PersonType`, roles, optional document and contactId, active, createdAt and updatedAt. Person types are INDIVIDUAL and LEGAL_ENTITY. Contact is an independent module containing id, optional email and phone, createdAt and updatedAt; it has no commercial code or partner reference. A partner owns at most one exclusive contact. Blank contact fields normalize to null; no empty contact is stored. Contact data survives deactivation.
 

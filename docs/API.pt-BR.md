@@ -13,3 +13,11 @@ PUT é uma substituição completa: contato omitido, nulo ou vazio remove o cont
 ```json
 {"name":"ABC Industries","personType":"LEGAL_ENTITY","kinds":["SUPPLIER","MANUFACTURER"],"contact":{"email":"contact@example.com","phone":"35999999999"}}
 ```
+
+## Catálogo
+
+Itens usam `POST` e `GET /api/v1/catalog/items`, `GET` e `PUT /api/v1/catalog/items/{id}` e `PATCH /api/v1/catalog/items/{id}/status` com `{"active":true}` ou false. Unidades usam as mesmas operações em `/api/v1/catalog/units-of-measure`. Não há exclusão física. Para criar um item basta o nome; tipo e unidade omitidos assumem PRODUCT e UN. PUT substitui os campos editáveis: campos opcionais omitidos tornam-se null e tipo ou unidade omitidos assumem PRODUCT ou UN. O status é alterado separadamente.
+
+Listagens aceitam `page` (começa em zero), `size` (1–100), `sort` (campo,asc ou campo,desc), `search` e `active`. Itens também aceitam `kind`, `manufacturerId` e `unitOfMeasureId`. As respostas usam PagedModel do Spring Data, com ordenação padrão por ID crescente. A busca cobre nome, código comercial, SKU e código de barras do item, ou nome e código da unidade. SKU e código de barras são únicos com distinção de maiúsculas e minúsculas; valores vazios tornam-se null. Códigos de unidade são normalizados para maiúsculas e sem espaços nas extremidades. Preços são decimais com até 17 dígitos inteiros e duas casas decimais. Fabricantes novos ou alterados devem ser parceiros ativos com papel MANUFACTURER; a posterior remoção desse papel ainda não é impedida. Unidades inativas permanecem válidas no mesmo item, mas não podem ser atribuídas a outro. UN não pode ter código alterado nem ser desativada.
+
+Limites de texto: nome, SKU e código de barras de item têm até 255 caracteres; descrição até 2.000; código de unidade até 32 e nome de unidade até 255. Violações de unicidade retornam conflito 409 com mensagem genérica.

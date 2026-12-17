@@ -46,6 +46,9 @@ public class PartnerService {
     public Response deactivate(Long id) { Partner partner = get(id); partner.deactivate(); return response(partners.saveAndFlush(partner)); }
     @Transactional(readOnly = true) public Response find(Long id) { return response(get(id)); }
     @Transactional(readOnly = true) public List<Response> list() { return partners.findAll().stream().map(this::response).toList(); }
+    @Transactional(readOnly = true) public boolean isActiveManufacturer(Long id) {
+        return partners.findById(id).map(p -> p.isActive() && p.getKinds().contains(Partner.Kind.MANUFACTURER)).orElse(false);
+    }
     private Partner get(Long id) { return partners.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Partner not found")); }
     private Response response(Partner p) {
         return new Response(p.getId(), p.getCode(), p.getName(), p.getTradeName(), p.getPersonType(), p.getKinds(),

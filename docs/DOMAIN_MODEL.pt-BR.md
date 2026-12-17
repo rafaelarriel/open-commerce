@@ -1,6 +1,6 @@
 # Modelo de domínio futuro
 
-Partner e Contact estão implementados. Catalog e suas entidades abaixo permanecem como propostas.
+Partner, Contact e o núcleo de Catalog (Item e UnitOfMeasure) estão implementados. Atributos dinâmicos permanecem como propostas.
 
 Partner representa uma pessoa física ou jurídica com um conjunto dos papéis `Partner.Kind` BUYER, SUPPLIER e MANUFACTURER. Seus campos são id, código, nome, nome fantasia opcional, `Partner.PersonType`, papéis, documento e contactId opcionais, ativo, createdAt e updatedAt. Os tipos de pessoa são INDIVIDUAL e LEGAL_ENTITY. Contact é um módulo independente com id, email e telefone opcionais, createdAt e updatedAt, sem código comercial ou referência a Partner. Cada parceiro possui no máximo um contato exclusivo. Campos de contato vazios são normalizados para null; não há contato vazio. A desativação preserva o contato.
 

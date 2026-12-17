@@ -4,11 +4,14 @@ O OpenCommerce é um monólito modular. O Spring Boot é responsável pela lógi
 
 As execuções local e desktop usam H2 persistente; implantações em servidor usam PostgreSQL. O Flyway controla a evolução do esquema. O backend desktop deve se limitar ao loopback, usar uma porta efêmera e exigir um segredo por sessão; o segredo deve permanecer no processo principal do Electron. O renderizador deve receber apenas uma operação de saúde restrita por meio de uma ponte preload isolada. O uso de loopback, por si só, não é autenticação.
 
+Catalog gerencia itens e unidades de medida e depende de Partner somente por PartnerApi. Novas atribuições de fabricante exigem fabricante ativo. A restrição inversa de remoção do papel foi adiada conforme o [ADR 002](adr/002-catalog-manufacturer-integrity.pt-BR.md).
+
 ```mermaid
 graph LR
   Navegador --> React
   Electron --> React
   React --> Backend[Monólito modular Spring Boot]
+  Catalog --> PartnerApi
   Backend --> H2
   Backend --> PostgreSQL
 ```

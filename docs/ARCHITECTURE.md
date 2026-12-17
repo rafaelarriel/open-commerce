@@ -6,11 +6,14 @@ OpenCommerce is a modular monolith. Spring Boot owns authoritative business logi
 
 Local and desktop execution use persistent H2; server deployments use PostgreSQL. Flyway owns schema evolution. A desktop backend must bind to loopback, use an ephemeral port and require a per-session secret; the secret must remain in the Electron main process. The renderer should receive only a narrow health operation through an isolated preload bridge. Loopback binding alone is not authentication.
 
+Catalog manages items and units of measure and depends on Partner only through PartnerApi. New manufacturer assignments require an active manufacturer. The reverse role-removal constraint is deferred as described in [ADR 002](adr/002-catalog-manufacturer-integrity.md).
+
 ```mermaid
 graph LR
   Browser --> React
   Electron --> React
   React --> Backend[Spring Boot modular monolith]
+  Catalog --> PartnerApi
   Backend --> H2
   Backend --> PostgreSQL
 ```
