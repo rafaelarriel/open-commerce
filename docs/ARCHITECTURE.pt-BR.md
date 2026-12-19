@@ -6,6 +6,8 @@ As execuções local e desktop usam H2 persistente; implantações em servidor u
 
 Catalog gerencia itens e unidades de medida e depende de Partner somente por PartnerApi. Novas atribuições de fabricante exigem fabricante ativo. A restrição inversa de remoção do papel foi adiada conforme o [ADR 002](adr/002-catalog-manufacturer-integrity.pt-BR.md).
 
+Os atributos personalizados de Catalog usam definições reutilizáveis, colunas relacionais tipadas e registros de seleção. Filtros de itens usam consultas de existência correlacionadas antes da paginação; alterações e atribuições de um atributo são serializadas por bloqueio da definição no banco.
+
 ```mermaid
 graph LR
   Navegador --> React

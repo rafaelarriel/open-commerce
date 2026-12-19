@@ -10,6 +10,9 @@ spring:
   mvc:
     problemdetails:
       enabled: true
+  jackson:
+    deserialization:
+      use-big-decimal-for-floats: true
 management:
   endpoints:
     enabled-by-default: false

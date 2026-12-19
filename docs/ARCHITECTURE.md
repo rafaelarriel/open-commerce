@@ -8,6 +8,8 @@ Local and desktop execution use persistent H2; server deployments use PostgreSQL
 
 Catalog manages items and units of measure and depends on Partner only through PartnerApi. New manufacturer assignments require an active manufacturer. The reverse role-removal constraint is deferred as described in [ADR 002](adr/002-catalog-manufacturer-integrity.md).
 
+Catalog custom attributes use reusable definitions, typed relational value columns and selection link records. Item filters use correlated existence queries before pagination; attribute definitions serialize changes and assignments through a database row lock.
+
 ```mermaid
 graph LR
   Browser --> React

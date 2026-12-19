@@ -21,8 +21,10 @@ public class CatalogService {
     private final UnitRepository units;
     private final PartnerApi partners;
     private final JdbcTemplate jdbc;
-    public CatalogService(ItemRepository items, UnitRepository units, PartnerApi partners, JdbcTemplate jdbc) {
-        this.items = items; this.units = units; this.partners = partners; this.jdbc = jdbc;
+    private final AttributeService attributes;
+    private final AttributeFilters attributeFilters;
+    public CatalogService(ItemRepository items, UnitRepository units, PartnerApi partners, JdbcTemplate jdbc, AttributeService attributes, AttributeFilters attributeFilters) {
+        this.items = items; this.units = units; this.partners = partners; this.jdbc = jdbc; this.attributes = attributes; this.attributeFilters=attributeFilters;
     }
     private static String optional(String s) { return s == null || s.isBlank() ? null : s.trim(); }
     private static ResponseStatusException bad(String message) { return new ResponseStatusException(HttpStatus.BAD_REQUEST, message); }
@@ -40,12 +42,20 @@ public class CatalogService {
     }
     public ItemResponse createItem(ItemRequest request) {
         Item i = new Item(jdbc.queryForObject("select nextval('items_code_seq')", Long.class));
-        updateItem(i, request); return ItemResponse.from(items.saveAndFlush(i));
+        updateItem(i, request); items.saveAndFlush(i);
+        if (request.attributes() != null) {
+            Set<Long> seen = new HashSet<>();
+            for (InitialAttribute a : request.attributes()) {
+                if (a == null || !seen.add(a.attributeId())) throw bad("Duplicate or invalid attribute");
+                attributes.put(i.getId(), a.attributeId(), a.value());
+            }
+        }
+        return ItemResponse.from(i);
     }
     public ItemResponse updateItem(Long id, ItemRequest request) { Item i = item(id); updateItem(i, request); return ItemResponse.from(items.saveAndFlush(i)); }
     public ItemResponse itemStatus(Long id, boolean active) { Item i = item(id); i.setActive(active); return ItemResponse.from(items.saveAndFlush(i)); }
-    @Transactional(readOnly=true) public ItemResponse getItem(Long id) { return ItemResponse.from(item(id)); }
-    @Transactional(readOnly=true) public Page<ItemResponse> listItems(String search, Item.Kind kind, Boolean active, Long manufacturerId, Long unitId, Pageable page) {
+    @Transactional(readOnly=true) public ItemDetail getItem(Long id) { return ItemDetail.from(item(id), attributes.listAssignments(id)); }
+    @Transactional(readOnly=true) public Page<ItemResponse> listItems(String search, Item.Kind kind, Boolean active, Long manufacturerId, Long unitId, List<String> filters, Pageable page) {
         Specification<Item> spec = (root, query, cb) -> {
             List<Predicate> p = new ArrayList<>();
             if (search != null && !search.isBlank()) {
@@ -59,7 +69,7 @@ public class CatalogService {
             if (unitId != null) p.add(cb.equal(root.get("unitOfMeasureId"), unitId));
             return cb.and(p.toArray(Predicate[]::new));
         };
-        return items.findAll(spec, page).map(ItemResponse::from);
+        return items.findAll(spec.and(attributeFilters.build(filters)), page).map(ItemResponse::from);
     }
     private String code(String input) { return input.trim().toUpperCase(Locale.ROOT); }
     public UnitResponse createUnit(UnitRequest request) { return UnitResponse.from(units.saveAndFlush(new UnitOfMeasure(code(request.code()), request.name().trim(), request.allowsFraction()))); }

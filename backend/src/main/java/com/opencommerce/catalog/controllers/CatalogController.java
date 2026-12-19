@@ -2,6 +2,7 @@ package com.opencommerce.catalog.controllers;
 
 import java.net.URI;
 import java.util.Set;
+import java.util.List;
 import com.opencommerce.catalog.dto.CatalogDtos.*;
 import com.opencommerce.catalog.entities.Item;
 import com.opencommerce.catalog.services.CatalogService;
@@ -28,9 +29,9 @@ public class CatalogController {
         return PageRequest.of(number, size, order);
     }
     @PostMapping("/items") public ResponseEntity<ItemResponse> createItem(@Valid @RequestBody ItemRequest request) { var result = catalog.createItem(request); return ResponseEntity.created(URI.create("/api/v1/catalog/items/" + result.id())).body(result); }
-    @GetMapping("/items/{id}") public ItemResponse getItem(@PathVariable Long id) { return catalog.getItem(id); }
-    @GetMapping("/items") public PagedModel<ItemResponse> listItems(@RequestParam(required=false) String search, @RequestParam(required=false) Item.Kind kind, @RequestParam(required=false) Boolean active, @RequestParam(required=false) Long manufacturerId, @RequestParam(required=false) Long unitOfMeasureId, @RequestParam(defaultValue="0") int page, @RequestParam(defaultValue="20") int size, @RequestParam(defaultValue="id,asc") String sort) {
-        return new PagedModel<>(catalog.listItems(search, kind, active, manufacturerId, unitOfMeasureId, page(page, size, sort, Set.of("id","code","name","sku","barcode","kind","active","createdAt","updatedAt"))));
+    @GetMapping("/items/{id}") public ItemDetail getItem(@PathVariable Long id) { return catalog.getItem(id); }
+    @GetMapping("/items") public PagedModel<ItemResponse> listItems(@RequestParam(required=false) String search, @RequestParam(required=false) Item.Kind kind, @RequestParam(required=false) Boolean active, @RequestParam(required=false) Long manufacturerId, @RequestParam(required=false) Long unitOfMeasureId, @RequestParam(required=false) List<String> attributeFilter, @RequestParam(defaultValue="0") int page, @RequestParam(defaultValue="20") int size, @RequestParam(defaultValue="id,asc") String sort) {
+        return new PagedModel<>(catalog.listItems(search, kind, active, manufacturerId, unitOfMeasureId, attributeFilter, page(page, size, sort, Set.of("id","code","name","sku","barcode","kind","active","createdAt","updatedAt"))));
     }
     @PutMapping("/items/{id}") public ItemResponse updateItem(@PathVariable Long id, @Valid @RequestBody ItemRequest request) { return catalog.updateItem(id, request); }
     @PatchMapping("/items/{id}/status") public ItemResponse itemStatus(@PathVariable Long id, @Valid @RequestBody StatusRequest request) { return catalog.itemStatus(id, request.active()); }
