@@ -27,4 +27,4 @@ jobs:
           distribution: temurin
           java-version: '25'
           cache: maven
-      - run: sh mvnw test
+      - run: sh mvnw verify

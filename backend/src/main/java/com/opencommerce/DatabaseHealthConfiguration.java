@@ -7,8 +7,8 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 class DatabaseHealthConfiguration {
-    @Bean
-    DataSourceHealthIndicator applicationDatabaseHealthIndicator(DataSource dataSource) {
-        return new DataSourceHealthIndicator(dataSource);
-    }
+  @Bean
+  DataSourceHealthIndicator applicationDatabaseHealthIndicator(DataSource dataSource) {
+    return new DataSourceHealthIndicator(dataSource);
+  }
 }

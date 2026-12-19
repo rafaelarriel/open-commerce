@@ -13,6 +13,8 @@ These are the currently available commands. Development requires Node.js, npm an
 | `npm run dev:frontend` | Starts the frontend development server. Start the backend separately. |
 | `npm test` | Runs the frontend tests. |
 | `npm run lint` | Checks frontend TypeScript types; ESLint is not configured yet. |
+| `npm run lint:backend` | Checks Java formatting and Checkstyle rules in the backend. |
+| `npm run format:backend` | Automatically formats backend Java files with Spotless and Google Java Format. |
 | `npm run build` | Compiles TypeScript and produces the frontend production build in `frontend/dist`. |
 | `npm run clean` | Removes the generated artifacts listed below. Stop development servers first. |
 

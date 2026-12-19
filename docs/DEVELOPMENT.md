@@ -14,6 +14,8 @@ The Maven Wrapper uses the official `only-script` distribution: it downloads Mav
 
 The backend uses Lombok `@Getter` with an explicitly configured Maven annotation processor. Configure your IDE for Lombok and annotation processing if generated methods are not recognized. Custom getters, such as Partner's defensive copy of kinds, remain explicit.
 
+Run `npm run format:backend` from the root to format production and test Java sources, then `npm run lint:backend` to check formatting, indentation, tabs, and the 120-character line limit (package and import declarations are exempt). Spotless cannot split every long string automatically; adjust such lines manually. `npm run lint` still checks the frontend only. `mvnw verify` in the backend runs tests and both style checks; CI runs that goal. Windows uses `mvnw.cmd`, while macOS/Linux can use `sh mvnw`.
+
 Stop the development servers, then run `npm run clean` from the repository root to remove backend build output, the frontend production build and TypeScript build cache, and generated Spring Modulith documentation. These artifacts are recreated when needed by the relevant backend or frontend commands. The local database, Java toolchain, dependencies and source files are preserved. The frontend development server does not itself recreate the production `dist` directory; use `npm run build` for that.
 
 Windows, macOS and Linux builds should use the Maven Wrapper and npm workspace commands. Desktop packaging must run with a Java runtime for the target operating system and architecture. Unsigned installers may trigger operating-system security warnings; macOS distribution additionally requires signing and notarization.

@@ -8,6 +8,8 @@
     "dev:frontend": "npm run dev -w frontend",
     "test": "npm run test -w frontend",
     "lint": "npm run lint -w frontend",
+    "lint:backend": "node scripts/backend-style.mjs check",
+    "format:backend": "node scripts/backend-style.mjs format",
     "build": "npm run build -w frontend"
   }
 }

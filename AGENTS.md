@@ -9,5 +9,6 @@
 - Use Flyway migrations, BIGINT/Long technical identifiers, sequences, independent numeric commercial codes, and BigDecimal for money. Do not assume sequences are gapless.
 - Keep desktop services loopback-bound and authenticated with a per-session credential; protect IPC and never expose privileged APIs to the renderer.
 - Write English code, maintain documentation in English and Brazilian Portuguese, add focused behavioral tests, and update affected documentation.
+- Format backend Java with `npm run format:backend` and verify it with `npm run lint:backend`; `npm run lint` covers the frontend only.
 - Propose and document architectural changes instead of silently introducing them.
 - A change is done when relevant checks pass and limitations are documented. Report actual test results honestly.

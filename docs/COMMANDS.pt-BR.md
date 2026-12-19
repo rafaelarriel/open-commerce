@@ -13,6 +13,8 @@ Estes são os comandos disponíveis atualmente. Para desenvolvimento, instale No
 | `npm run dev:frontend` | Inicia o servidor de desenvolvimento do frontend. Execute o backend separadamente. |
 | `npm test` | Executa os testes do frontend. |
 | `npm run lint` | Verifica os tipos TypeScript do frontend; ainda não executa ESLint. |
+| `npm run lint:backend` | Verifica a formatação Java e as regras do Checkstyle no backend. |
+| `npm run format:backend` | Formata automaticamente os arquivos Java do backend usando Spotless e Google Java Format. |
 | `npm run build` | Compila o TypeScript e gera o build de produção do frontend em `frontend/dist`. |
 | `npm run clean` | Remove os arquivos gerados listados abaixo. Encerre os servidores antes de executar. |
 

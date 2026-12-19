@@ -9,5 +9,6 @@
 - Use migrações Flyway, identificadores técnicos BIGINT/Long, sequências, códigos comerciais numéricos independentes e BigDecimal para dinheiro. Não presuma que sequências sejam contínuas.
 - Restrinja serviços desktop ao loopback e autentique-os com um segredo por sessão; proteja IPC e nunca exponha APIs privilegiadas ao renderizador.
 - Escreva código em inglês, mantenha a documentação em inglês e português brasileiro, crie testes focados no comportamento e atualize a documentação afetada.
+- Formate o Java do backend com `npm run format:backend` e verifique com `npm run lint:backend`; `npm run lint` cobre apenas o frontend.
 - Proponha e documente mudanças arquiteturais, sem introduzi-las silenciosamente.
 - Uma alteração está pronta quando as verificações relevantes passam e as limitações estão documentadas. Informe os resultados reais dos testes com honestidade.
