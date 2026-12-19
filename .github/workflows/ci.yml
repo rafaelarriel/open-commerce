@@ -27,4 +27,24 @@ jobs:
           distribution: temurin
           java-version: '25'
           cache: maven
+      - name: Cache Maven Wrapper distribution
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/wrapper/dists
+          key: ${{ runner.os }}-maven-wrapper-${{ hashFiles('backend/.mvn/wrapper/maven-wrapper.properties') }}
+      - name: Prepare Maven Wrapper
+        env:
+          MVNW_VERBOSE: 'true'
+        run: |
+          for attempt in 1 2 3; do
+            if sh mvnw --version; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Maven Wrapper download attempt $attempt failed; retrying."
+              sleep $((attempt * 5))
+            fi
+          done
+          echo "Maven Wrapper preparation failed after three attempts." >&2
+          exit 1
       - run: sh mvnw verify

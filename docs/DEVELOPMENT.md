@@ -12,6 +12,8 @@ The proposed desktop project includes an `electron-builder.yml` configuration th
 
 The Maven Wrapper uses the official `only-script` distribution: it downloads Maven 3.9.11 when it is not already cached and does not require a `maven-wrapper.jar` in the repository. The first run requires access to the configured Maven distribution URL, and dependency downloads also require repository access.
 
+The backend CI caches the Wrapper distribution and retries its preparation up to three times, with verbose download output. If downloading still fails, inspect the HTTP or network error in the `Prepare Maven Wrapper` step; a successful retry is not guaranteed, and Maven dependencies also require access to their repositories.
+
 The backend uses Lombok `@Getter` with an explicitly configured Maven annotation processor. Configure your IDE for Lombok and annotation processing if generated methods are not recognized. Custom getters, such as Partner's defensive copy of kinds, remain explicit.
 
 Run `npm run format:backend` from the root to format production and test Java sources, then `npm run lint:backend` to check formatting, indentation, tabs, and the 120-character line limit (package and import declarations are exempt). Spotless cannot split every long string automatically; adjust such lines manually. `npm run lint` still checks the frontend only. `mvnw verify` in the backend runs tests and both style checks; CI runs that goal. Windows uses `mvnw.cmd`, while macOS/Linux can use `sh mvnw`.
