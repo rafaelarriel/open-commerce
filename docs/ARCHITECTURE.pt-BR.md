@@ -8,6 +8,8 @@ Catalog gerencia itens e unidades de medida e depende de Partner somente por Par
 
 Os atributos personalizados de Catalog usam definições reutilizáveis, colunas relacionais tipadas e registros de seleção. Filtros de itens usam consultas de existência correlacionadas antes da paginação; alterações e atribuições de um atributo são serializadas por bloqueio da definição no banco.
 
+ItemSupplier pertence a Catalog e referencia Item e Partner por chaves estrangeiras. PartnerApi valida a elegibilidade do fornecedor. Escritas de relacionamento bloqueiam a linha do item antes de alterar preferências; o banco também garante pares únicos e impede relação inativa preferida. SQL direto pode contornar a regra de um único preferido da aplicação. A remoção posterior do papel de fornecedor permanece adiada, assim como a de fabricante.
+
 ```mermaid
 graph LR
   Navegador --> React

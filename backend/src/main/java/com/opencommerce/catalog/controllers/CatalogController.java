@@ -58,6 +58,7 @@ public class CatalogController {
       @RequestParam(required = false) Boolean active,
       @RequestParam(required = false) Long manufacturerId,
       @RequestParam(required = false) Long unitOfMeasureId,
+      @RequestParam(required = false) Long supplierId,
       @RequestParam(required = false) List<String> attributeFilter,
       @RequestParam(defaultValue = "0") int page,
       @RequestParam(defaultValue = "20") int size,
@@ -69,6 +70,7 @@ public class CatalogController {
             active,
             manufacturerId,
             unitOfMeasureId,
+            supplierId,
             attributeFilter,
             page(
                 page,

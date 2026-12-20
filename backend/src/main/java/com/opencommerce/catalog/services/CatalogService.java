@@ -23,6 +23,7 @@ public class CatalogService {
   private final JdbcTemplate jdbc;
   private final AttributeService attributes;
   private final AttributeFilters attributeFilters;
+  private final ItemSupplierService itemSuppliers;
 
   public CatalogService(
       ItemRepository items,
@@ -30,13 +31,15 @@ public class CatalogService {
       PartnerApi partners,
       JdbcTemplate jdbc,
       AttributeService attributes,
-      AttributeFilters attributeFilters) {
+      AttributeFilters attributeFilters,
+      ItemSupplierService itemSuppliers) {
     this.items = items;
     this.units = units;
     this.partners = partners;
     this.jdbc = jdbc;
     this.attributes = attributes;
     this.attributeFilters = attributeFilters;
+    this.itemSuppliers = itemSuppliers;
   }
 
   private static String optional(String s) {
@@ -87,6 +90,11 @@ public class CatalogService {
   }
 
   public ItemResponse createItem(ItemRequest request) {
+    if (request.suppliers() != null
+        && request.suppliers().stream().filter(s -> Boolean.TRUE.equals(s.preferred())).count()
+            > 1) {
+      throw bad("Only one supplier can be preferred");
+    }
     Item i = new Item(jdbc.queryForObject("select nextval('items_code_seq')", Long.class));
     updateItem(i, request);
     items.saveAndFlush(i);
@@ -95,6 +103,11 @@ public class CatalogService {
       for (InitialAttribute a : request.attributes()) {
         if (a == null || !seen.add(a.attributeId())) throw bad("Duplicate or invalid attribute");
         attributes.put(i.getId(), a.attributeId(), a.value());
+      }
+    }
+    if (request.suppliers() != null) {
+      for (var supplier : request.suppliers()) {
+        itemSuppliers.create(i.getId(), supplier);
       }
     }
     return ItemResponse.from(i);
@@ -124,6 +137,7 @@ public class CatalogService {
       Boolean active,
       Long manufacturerId,
       Long unitId,
+      Long supplierId,
       List<String> filters,
       Pageable page) {
     Specification<Item> spec =
@@ -142,6 +156,17 @@ public class CatalogService {
           if (active != null) p.add(cb.equal(root.get("active"), active));
           if (manufacturerId != null) p.add(cb.equal(root.get("manufacturerId"), manufacturerId));
           if (unitId != null) p.add(cb.equal(root.get("unitOfMeasureId"), unitId));
+          if (supplierId != null) {
+            var subquery = query.subquery(Long.class);
+            var relation = subquery.from(ItemSupplier.class);
+            subquery
+                .select(relation.get("id"))
+                .where(
+                    cb.equal(relation.get("itemId"), root.get("id")),
+                    cb.equal(relation.get("supplierId"), supplierId),
+                    cb.isTrue(relation.get("active")));
+            p.add(cb.exists(subquery));
+          }
           return cb.and(p.toArray(Predicate[]::new));
         };
     return items.findAll(spec.and(attributeFilters.build(filters)), page).map(ItemResponse::from);

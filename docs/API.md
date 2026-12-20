@@ -22,6 +22,16 @@ List endpoints accept `page` (zero-based), `size` (1–100), `sort` (field,asc o
 
 Text limits: item name, SKU and barcode up to 255 characters; description up to 2,000; unit code up to 32 and unit name up to 255. Unique constraint violations return a generic 409 conflict.
 
+## Item suppliers
+
+Use `POST/GET /api/v1/catalog/items/{itemId}/suppliers` and `GET/PUT /api/v1/catalog/items/{itemId}/suppliers/{supplierId}`; supplierId is the Partner ID. Create with `{"supplierId":12,"supplierSku":"00123","purchasePrice":485.00,"preferred":true}`. PUT replaces the optional `supplierSku` and `purchasePrice`; status and preference are controlled by `PATCH .../{supplierId}/status` (`{"active":false}`) and `PATCH .../{supplierId}/preferred` (`{"preferred":true}` or false). A relationship is created active; SKU is trimmed, blank becomes null, and it is not globally unique. Price is an optional non-negative decimal reference price, not inventory cost or historical transaction price.
+
+An active Partner with SUPPLIER role is required for new associations, reactivation and selection as preferred. An item can have one or no preferred relationship. Changes lock the item row in a transaction; selecting a new preferred supplier clears the previous one, deactivation clears preference, and reactivation does not restore it. Historical relationships survive later Partner deactivation or role removal; those changes are not reverse-validated and may leave relationships commercially invalid. Database constraints enforce references, unique item/supplier pairs, non-negative price and preferred implies active; uniqueness of preferred is enforced by transactional application locking, not against arbitrary direct SQL writes.
+
+Relationship lists support `page`, `size`, `sort`, `active`, `preferred`, and `search` by supplier SKU. Item lists accept `supplierId`, matching active relationships, combinable with attribute and other filters before pagination.
+
+Item creation may include an optional `suppliers` array, for example `{"name":"Guitar","suppliers":[{"supplierId":12,"supplierSku":"001","purchasePrice":45.90,"preferred":true},{"supplierId":13}]}`. Partners must already exist and be eligible. At most one entry may be preferred; duplicate suppliers are rejected. Item, attributes and supplier relationships are saved in one transaction, so a failure rolls back the entire creation. Item PUT does not change suppliers; manage them through the nested endpoints. The create response retains its existing shape; list relationships through the suppliers endpoint.
+
 ## Custom attributes
 
 Manage reusable definitions with `POST/GET /api/v1/catalog/attributes`, `GET/PUT /api/v1/catalog/attributes/{id}` and `PATCH /api/v1/catalog/attributes/{id}/status`. Definitions accept `code`, `name`, optional `description` and `kind`: TEXT, INTEGER, DECIMAL, BOOLEAN, DATE, DATETIME, SELECT or MULTI_SELECT. Codes are trimmed and uppercased. Kind cannot change while options or assignments exist. Deactivation preserves existing values.

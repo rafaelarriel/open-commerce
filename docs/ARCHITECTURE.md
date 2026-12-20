@@ -10,6 +10,8 @@ Catalog manages items and units of measure and depends on Partner only through P
 
 Catalog custom attributes use reusable definitions, typed relational value columns and selection link records. Item filters use correlated existence queries before pagination; attribute definitions serialize changes and assignments through a database row lock.
 
+ItemSupplier belongs to Catalog and references Item and Partner by foreign keys. PartnerApi validates supplier eligibility. Relationship writes lock the item row before changing preferences; the database also enforces unique pairs and forbids inactive preferred relationships. Direct SQL can bypass the one-preferred application rule. Later supplier role removal remains deferred like manufacturer role removal.
+
 ```mermaid
 graph LR
   Browser --> React

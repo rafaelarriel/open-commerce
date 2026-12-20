@@ -22,6 +22,16 @@ Listagens aceitam `page` (começa em zero), `size` (1–100), `sort` (campo,asc 
 
 Limites de texto: nome, SKU e código de barras de item têm até 255 caracteres; descrição até 2.000; código de unidade até 32 e nome de unidade até 255. Violações de unicidade retornam conflito 409 com mensagem genérica.
 
+## Fornecedores de itens
+
+Use `POST/GET /api/v1/catalog/items/{itemId}/suppliers` e `GET/PUT /api/v1/catalog/items/{itemId}/suppliers/{supplierId}`; supplierId é o ID do Partner. Crie com `{"supplierId":12,"supplierSku":"00123","purchasePrice":485.00,"preferred":true}`. PUT substitui `supplierSku` e `purchasePrice` opcionais; status e preferência usam `PATCH .../{supplierId}/status` (`{"active":false}`) e `PATCH .../{supplierId}/preferred` (`{"preferred":true}` ou false). A relação é criada ativa; o SKU é aparado, vazio vira null e não é globalmente único. O preço é uma referência opcional não negativa, não custo de estoque ou preço histórico de transação.
+
+Um Partner ativo com papel SUPPLIER é obrigatório para novas associações, reativação e seleção como preferido. Um item pode ter zero ou um relacionamento preferido. As alterações bloqueiam a linha do item na transação; escolher outro remove a preferência anterior, desativar remove a preferência e reativar não a restaura. Relações históricas sobrevivem à desativação ou remoção do papel do parceiro, ações que não são validadas inversamente e podem deixar a relação comercialmente inválida. O banco garante referências, par único item/fornecedor, preço não negativo e preferência apenas em relação ativa; a unicidade do preferido é garantida pelo bloqueio transacional na aplicação, não contra SQL direto arbitrário.
+
+As listagens de fornecedores aceitam `page`, `size`, `sort`, `active`, `preferred` e `search` por SKU do fornecedor. A listagem de itens aceita `supplierId`, considerando relações ativas e combinando-se com atributos e demais filtros antes da paginação.
+
+Na criação do item, é possível enviar a lista opcional `suppliers`, por exemplo `{"name":"Violão","suppliers":[{"supplierId":12,"supplierSku":"001","purchasePrice":45.90,"preferred":true},{"supplierId":13}]}`. Os parceiros devem estar cadastrados e elegíveis. No máximo uma entrada pode ser preferida; fornecedores duplicados são rejeitados. Item, atributos e associações são salvos na mesma transação: uma falha desfaz toda a criação. O PUT do item não altera fornecedores; use os endpoints específicos. A resposta da criação mantém o formato existente; consulte as associações no endpoint de fornecedores.
+
 ## Atributos personalizados
 
 Gerencie definições reutilizáveis com `POST/GET /api/v1/catalog/attributes`, `GET/PUT /api/v1/catalog/attributes/{id}` e `PATCH /api/v1/catalog/attributes/{id}/status`. A definição recebe `code`, `name`, `description` opcional e `kind`: TEXT, INTEGER, DECIMAL, BOOLEAN, DATE, DATETIME, SELECT ou MULTI_SELECT. Códigos são normalizados em maiúsculas. O tipo não pode mudar enquanto existirem opções ou atribuições. A desativação preserva valores existentes.

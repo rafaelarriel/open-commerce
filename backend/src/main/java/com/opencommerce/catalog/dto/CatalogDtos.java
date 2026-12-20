@@ -1,6 +1,7 @@
 package com.opencommerce.catalog.dto;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.opencommerce.catalog.dto.ItemSupplierDtos.CreateRequest;
 import com.opencommerce.catalog.entities.Item;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
@@ -20,7 +21,8 @@ public final class CatalogDtos {
       Long manufacturerId,
       Long unitOfMeasureId,
       @DecimalMin("0.00") @Digits(integer = 17, fraction = 2) BigDecimal salePrice,
-      List<@Valid InitialAttribute> attributes) {}
+      List<@Valid InitialAttribute> attributes,
+      List<@NotNull @Valid CreateRequest> suppliers) {}
 
   public record InitialAttribute(@NotNull Long attributeId, @NotNull JsonNode value) {}
 

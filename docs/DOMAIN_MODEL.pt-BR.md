@@ -12,6 +12,8 @@ Attribute define campos personalizados reutilizáveis; ItemAttribute armazena va
 erDiagram
   PARTNER o|--o| CONTACT : possui
   PARTNER ||--o{ ITEM : fabrica
+  ITEM ||--o{ ITEM_SUPPLIER : possui
+  PARTNER ||--o{ ITEM_SUPPLIER : fornece
   ITEM ||--o{ ITEM_ATTRIBUTE : possui
   ATTRIBUTE ||--o{ ITEM_ATTRIBUTE : define
   ATTRIBUTE ||--o{ ATTRIBUTE_OPTION : oferece

@@ -14,4 +14,8 @@ public class PartnerApi {
   public boolean isActiveManufacturer(Long id) {
     return partners.isActiveManufacturer(id);
   }
+
+  public boolean isActiveSupplier(Long id) {
+    return partners.isActiveSupplier(id);
+  }
 }

@@ -14,6 +14,8 @@ Attribute defines reusable custom fields; ItemAttribute holds an item-specific t
 erDiagram
   PARTNER o|--o| CONTACT : owns
   PARTNER ||--o{ ITEM : manufactures
+  ITEM ||--o{ ITEM_SUPPLIER : has
+  PARTNER ||--o{ ITEM_SUPPLIER : supplies
   ITEM ||--o{ ITEM_ATTRIBUTE : has
   ATTRIBUTE ||--o{ ITEM_ATTRIBUTE : defines
   ATTRIBUTE ||--o{ ATTRIBUTE_OPTION : offers

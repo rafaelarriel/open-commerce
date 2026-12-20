@@ -87,6 +87,14 @@ public class PartnerService {
         .orElse(false);
   }
 
+  @Transactional(readOnly = true)
+  public boolean isActiveSupplier(Long id) {
+    return partners
+        .findById(id)
+        .map(p -> p.isActive() && p.getKinds().contains(Partner.Kind.SUPPLIER))
+        .orElse(false);
+  }
+
   private Partner get(Long id) {
     return partners
         .findById(id)
