@@ -1,5 +1,7 @@
 # Architecture
 
+The frontend shell, routing, themes and localization are described in [Frontend foundation](FRONTEND.md). Business pages and Electron integration remain future work.
+
 [Português brasileiro](ARCHITECTURE.pt-BR.md)
 
 OpenCommerce is a modular monolith. Spring Boot owns authoritative business logic and persistence. React supplies presentation; Electron desktop integration remains future work. Business modules are organized by feature, with only needed layer subpackages. Each declares allowed dependencies in package-info.java; internal packages are encapsulated and inter-module calls use root-level public APIs and data contracts. Partner calls ContactApi, and Contact has no dependency on Partner. Partner exclusively owns its optional contact, enforced by a unique foreign key. Domain-specific enums are nested in their entity unless a concrete need warrants sharing them, and are persisted as strings. See [API](API.md) and [decision](adr/001-partner-contact.md).

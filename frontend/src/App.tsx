@@ -1,13 +1,11 @@
-import { useEffect, useState } from 'react';
-import { checkHealth } from './backend';
+import { useState } from 'react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { HashRouter } from 'react-router-dom';
+import { AppShell } from './components/layout/AppShell';
+import { ThemeProvider } from './app/theme';
+import './app/i18n';
 
 export default function App() {
-  const [status, setStatus] = useState<'loading' | 'healthy' | 'unavailable'>('loading');
-  const [attempt, setAttempt] = useState(0);
-  useEffect(() => {
-    let active = true;
-    checkHealth().then(ok => { if (active) setStatus(ok ? 'healthy' : 'unavailable'); }).catch(() => { if (active) setStatus('unavailable'); });
-    return () => { active = false; };
-  }, [attempt]);
-  return <main>{status === 'loading' ? 'Connecting...' : status === 'healthy' ? 'OK' : <div>Unavailable <button onClick={() => { setStatus('loading'); setAttempt(value => value + 1); }}>Retry</button></div>}</main>;
+  const [client] = useState(() => new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnWindowFocus: true } } }));
+  return <QueryClientProvider client={client}><ThemeProvider><HashRouter><AppShell /></HashRouter></ThemeProvider></QueryClientProvider>;
 }

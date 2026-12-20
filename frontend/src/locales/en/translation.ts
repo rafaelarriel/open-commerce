@@ -1,0 +1,5 @@
+export default {
+  home: 'Home', partners: 'Partners', catalog: 'Catalog', overview: 'Overview', allPartners: 'All partners', buyers: 'Buyers', suppliers: 'Suppliers', manufacturers: 'Manufacturers', items: 'Items', units: 'Units of measure', attributes: 'Attributes',
+  welcome: 'Your workspace, ready to grow.', intro: 'A simple foundation for managing your business.', areas: 'Business areas', explorePartners: 'Manage business relationships.', exploreCatalog: 'Organize products and services.', development: 'In development', developmentText: 'This page is being prepared for a future milestone.',
+  connecting: 'Connecting...', connected: 'Connected', unavailable: 'Backend unavailable', retry: 'Retry', status: 'Backend status', theme: 'Theme', language: 'Language', light: 'Light', dark: 'Dark', system: 'System', collapse: 'Collapse sidebar', expand: 'Expand sidebar', navigation: 'Module navigation', sidebar: 'Section navigation', breadcrumb: 'Breadcrumb', loading: 'Loading...', empty: 'No results found.', error: 'Something went wrong.', cancel: 'Cancel', confirm: 'Confirm', new: 'New', edit: 'Edit', details: 'Details',
+};

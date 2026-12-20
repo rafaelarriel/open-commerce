@@ -1,5 +1,7 @@
 # OpenCommerce
 
+A base React inclui navegação traduzida, temas claro/escuro/sistema e estado real do backend. As telas de negócio ainda não foram implementadas. Consulte o [guia do frontend](docs/FRONTEND.pt-BR.md).
+
 [English](README.md)
 
 O OpenCommerce é um sistema de gestão comercial de código aberto. O backend inclui uma API inicial de Partner e o módulo independente Contact; o frontend e o desktop ainda estão em fase de fundação técnica. Consulte a [API de parceiros](docs/API.pt-BR.md).

@@ -1,0 +1,3 @@
+export function Brand({ wordmark = true }: { wordmark?: boolean }) {
+  return <span className="brand"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--primary)"/><rect x="7" y="7" width="7" height="7" rx="1.5" fill="var(--primary-foreground)"/><rect x="18" y="7" width="7" height="7" rx="1.5" fill="var(--primary-foreground)" opacity=".58"/><rect x="7" y="18" width="7" height="7" rx="1.5" fill="var(--primary-foreground)" opacity=".58"/><rect x="18" y="18" width="7" height="7" rx="1.5" fill="var(--primary-foreground)"/></svg>{wordmark && <strong>OpenCommerce</strong>}</span>;
+}
